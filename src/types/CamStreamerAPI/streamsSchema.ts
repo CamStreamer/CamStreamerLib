@@ -10,8 +10,6 @@ export const streamPlatforms = {
     hls_push: 'hls_push',
     ibm: 'ibm',
     mpeg_dvb: 'mpeg_dvb',
-    microsoft_azure: 'microsoft_azure',
-    microsoft_stream: 'microsoft_stream',
     rtmp: 'rtmp',
     sd_card: 'sd_card',
     srt: 'srt',
@@ -47,12 +45,6 @@ export const ibmSchema = streamCommonSchema.extend({
 });
 export const mpegDvbSchema = streamCommonSchema.extend({
     platform: z.literal(streamPlatforms.mpeg_dvb),
-});
-export const microsoftAzureSchema = streamCommonSchema.extend({
-    platform: z.literal(streamPlatforms.microsoft_azure),
-});
-export const microsoftStreamSchema = streamCommonSchema.extend({
-    platform: z.literal(streamPlatforms.microsoft_stream),
 });
 export const rtmpSchema = streamCommonSchema.extend({
     platform: z.literal(streamPlatforms.rtmp),

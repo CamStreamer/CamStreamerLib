@@ -11,8 +11,6 @@ import {
     hlsPullSchema,
     hlsPushSchema,
     ibmSchema,
-    microsoftAzureSchema,
-    microsoftStreamSchema,
     mpegDvbSchema,
     rtmpSchema,
     sdCardSchema,
@@ -47,8 +45,6 @@ export const streamSchema = z.discriminatedUnion('platform', [
     wowzaSchema,
     dailymotionSchema,
     ibmSchema,
-    microsoftAzureSchema,
-    microsoftStreamSchema,
     gameChangerSchema,
     youtubeRtmpSchema,
 ]);
@@ -136,16 +132,6 @@ export const isDailymotionStream = (stream: TStream): stream is TDailymotionStre
 export type TIbmStream = z.infer<typeof ibmSchema>;
 export const isIbmStream = (stream: TStream): stream is TIbmStream => {
     return stream.platform === streamPlatforms.ibm;
-};
-
-export type TMicrosoftAzureStream = z.infer<typeof microsoftAzureSchema>;
-export const isMicrosoftAzureStream = (stream: TStream): stream is TMicrosoftAzureStream => {
-    return stream.platform === streamPlatforms.microsoft_azure;
-};
-
-export type TMicrosoftStream = z.infer<typeof microsoftStreamSchema>;
-export const isMicrosoftStream = (stream: TStream): stream is TMicrosoftStream => {
-    return stream.platform === streamPlatforms.microsoft_stream;
 };
 
 export type TGameChangerStream = z.infer<typeof gameChangerSchema>;
