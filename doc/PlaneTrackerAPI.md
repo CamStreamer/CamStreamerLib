@@ -237,7 +237,17 @@ Get the camera settings.
 ```typescript
 type TCameraSettings = {
     units: 'metric' | 'imperial';
-    adsbSource: { enabled: boolean; ip: string; port: number };
+    adsbSource: {
+        enabled: boolean;
+        ip: string; // Beast / ASTERIX TCP server; unused for ASTERIX over UDP
+        port: number;
+        useSystemTime: boolean;
+        protocol: 'beast' | 'asterix';
+        transport: 'tcp' | 'udp'; // ASTERIX only
+        multicastGroup: string; // IPv4, '' = unicast / broadcast
+        multicastInterface: string; // IPv4 of the local interface, '' = default
+        sacSicFilter: { sac: number; sic: number }[]; // [] = accept every ASTERIX data source
+    };
     dronetagSource: { enabled: boolean };
     camera: {
         ip: string;

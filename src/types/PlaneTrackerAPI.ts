@@ -115,6 +115,12 @@ const cameraConfigSchema = z.union([
         })),
 ]);
 
+export const adsbSacSicSchema = z.object({
+    sac: z.number().int().min(0).max(255),
+    sic: z.number().int().min(0).max(255),
+});
+export type TAdsbSacSic = z.infer<typeof adsbSacSicSchema>;
+
 export const cameraSettingsSchema = z.object({
     units: z.union([z.literal('metric'), z.literal('imperial')]).default('imperial'),
     adsbSource: z
@@ -123,8 +129,24 @@ export const cameraSettingsSchema = z.object({
             ip: z.union([z.ipv4(), z.ipv6(), z.literal('')]),
             port: z.number().positive().lt(65535),
             useSystemTime: z.boolean().default(false),
+            protocol: z.union([z.literal('beast'), z.literal('asterix')]).default('beast'),
+            // ASTERIX only; Beast always connects over TCP
+            transport: z.union([z.literal('tcp'), z.literal('udp')]).default('tcp'),
+            multicastGroup: z.union([z.ipv4(), z.literal('')]).default(''),
+            multicastInterface: z.union([z.ipv4(), z.literal('')]).default(''),
+            sacSicFilter: adsbSacSicSchema.array().default([]),
         })
-        .default({ enabled: true, ip: '', port: 30334, useSystemTime: false }),
+        .default({
+            enabled: true,
+            ip: '',
+            port: 30334,
+            useSystemTime: false,
+            protocol: 'beast',
+            transport: 'tcp',
+            multicastGroup: '',
+            multicastInterface: '',
+            sacSicFilter: [],
+        }),
     dronetagSource: z
         .object({
             enabled: z.boolean().default(false),
