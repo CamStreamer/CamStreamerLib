@@ -155,7 +155,9 @@ export type TStorageResponse<T extends TFileType> = T extends 'image' ? TImageSt
 
 export const imageFileSchema = z.object({
     name: z.string(),
-    path: z.url(),
+    // Any string, not z.url(): the camera stores and returns the address as unchecked free text,
+    // so a URL check here would reject the whole image list because of one entry.
+    path: z.string(),
     storage: imageFileStorageTypeSchema,
 });
 export const fontFileSchema = z.object({
