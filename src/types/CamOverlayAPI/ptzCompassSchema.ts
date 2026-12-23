@@ -8,7 +8,9 @@ export const ptzCompassSchema = serviceCommonSchema.extend({
     coordSystem: coordinateSystemSchema,
     scale: z.number().nonnegative(),
     type: z.union([z.literal('compass'), z.literal('map'), z.literal('image')]),
-    image: z.union([z.url(), z.literal('')]), // file:///usr/local/packages/camoverlay/localdata/user_images/vodnik-1.png
+    // Any string, not z.url(): the camera stores and returns the image address as unchecked free text,
+    // so a URL check here would reject the list of all widgets because of one compass.
+    image: z.string(), // file:///usr/local/packages/camoverlay/localdata/user_images/vodnik-1.png
     northPan: z.number(), // Pan in degrees
     cameraPosX: z.number(), // Used only if type is 'map' or 'image'
     cameraPosY: z.number(),
