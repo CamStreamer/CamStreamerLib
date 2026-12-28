@@ -448,11 +448,9 @@ export class VapixAPI<Client extends IClient<TResponse, any>> extends BasicAPI<C
                     }
                 }
                 gTourList.push(gTour);
-            } else {
-                break;
             }
         }
-        return guardTourSchema.parse(gTourList);
+        return z.array(guardTourSchema).parse(gTourList);
     }
 
     setGuardTourEnabled(guardTourId: string, enable: boolean, options?: THttpRequestOptions) {
